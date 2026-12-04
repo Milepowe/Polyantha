@@ -1,0 +1,41 @@
+use Standard as std // import files or libraries via the "use" keyword
+use Standard only input as in // "only"" keyword to import a specific class or function
+
+fun main(args: str[]) { // main function 
+  std.println("Hello, World")
+
+  message: str = in.readline()
+  std.println(f"so your message is: {message}")
+
+  n: float = 1.0
+
+  rule: str = match n { // match statement
+    0.0..1.0 => "It's between zero and one"
+    1.0.. => "It's way above 0"
+    default => "It's below 0"
+  }
+
+  n: int = factorial(10) // n  gets shadowed (imagine stealing a Rust feature)
+  std.println(n)
+
+  status: bool = true
+  statement: str = if status then "so true" else "so wrong"
+}
+
+/*
+  Multi
+  Line
+  Comment
+*/
+fun factorial(n: int) => int {
+  if n == 0 or n == 1 then { // if else block
+    1
+  } else {
+      n * factorial(n - 1)
+  }
+}
+
+
+
+
+
